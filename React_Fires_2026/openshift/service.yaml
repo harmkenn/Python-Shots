@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: react-fires-2026
+  labels:
+    app: react-fires-2026
+spec:
+  selector:
+    app: react-fires-2026
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP

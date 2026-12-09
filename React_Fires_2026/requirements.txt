@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+gunicorn
+numpy
+pandas
+pygeodesy
+scipy
+scikit-learn
+ephem
+openpyxl

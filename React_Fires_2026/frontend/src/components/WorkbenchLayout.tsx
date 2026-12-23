@@ -47,7 +47,16 @@ function renderToolPanel(id: ToolId, isActive: boolean) {
 export function WorkbenchLayout() {
   const location = useLocation();
   const activeTool = getToolByPath(location.pathname);
-  const { layers, focusLayer, bottomPanels, setActiveBottomTab } = useWorkspace();
+  const {
+    layers,
+    layerOrder,
+    toggleLayerVisibility,
+    removeLayer,
+    clearAllLayers,
+    focusLayer,
+    bottomPanels,
+    setActiveBottomTab,
+  } = useWorkspace();
 
   const [toolPanelOpen, setToolPanelOpen] = useState(true);
   const [visitedTools, setVisitedTools] = useState<ToolId[]>([activeTool.id]);
@@ -65,45 +74,106 @@ export function WorkbenchLayout() {
   }, [activeTool.id, bottomPanels, setActiveBottomTab]);
 
   const activeLayer = layers[activeTool.id];
+  const visibleCount = layerOrder.filter((id) => layers[id]?.visible).length;
 
   return (
     <div className="workbench-shell">
-      {/* Left Tool Rail */}
+      {/* Unified Left Apps & Layers Menu */}
       <aside className="tool-rail">
         <div className="tool-rail-brand">
-          <h3>React Fires v2026.2</h3>
-          <div className="text-muted small">by Ken Harmon</div>
+          <div className="tool-rail-brand-row">
+            <img src="/favicon.svg" alt="" className="tool-rail-logo" />
+            <div>
+              <h3>React Fires v2026.2</h3>
+              <div className="text-muted small">by Ken Harmon</div>
+            </div>
+          </div>
         </div>
         <hr />
-        <nav className="tool-rail-nav" aria-label="Tactical tools">
+
+        <div className="tool-rail-section-header">
+          <span>
+            Apps &amp; Layers ({visibleCount}/{layerOrder.length})
+          </span>
+          {layerOrder.length > 0 && (
+            <button
+              type="button"
+              className="rail-clear-btn"
+              title="Clear all stacked layers from the globe"
+              onClick={clearAllLayers}
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+
+        <nav className="tool-rail-nav" aria-label="Tactical tools and map layers">
           {TOOL_DEFS.map((tool) => {
             const layer = layers[tool.id];
-            const hasVisibleLayer = Boolean(layer?.visible);
-            const hasHiddenLayer = Boolean(layer && !layer.visible);
+            const isSelected = activeTool.id === tool.id;
             return (
-              <NavLink
+              <div
                 key={tool.id}
-                to={tool.path}
-                end={tool.path === '/'}
-                onClick={() => setToolPanelOpen(true)}
-                className={({ isActive }) => `tool-rail-link${isActive ? ' active' : ''}`}
+                className={`tool-rail-item${isSelected ? ' selected' : ''}${layer && !layer.visible ? ' layer-hidden' : ''}`}
               >
-                <span className="tool-rail-label">{tool.label}</span>
-                {hasVisibleLayer && (
-                  <span
-                    className="tool-layer-dot active"
-                    style={{ backgroundColor: tool.accent }}
-                    title="Active layer visible on globe"
-                  />
-                )}
-                {hasHiddenLayer && (
-                  <span
-                    className="tool-layer-dot hidden-layer"
-                    style={{ borderColor: tool.accent }}
-                    title="Layer loaded (hidden)"
-                  />
-                )}
-              </NavLink>
+                <div className="tool-rail-item-top">
+                  {layer ? (
+                    <input
+                      type="checkbox"
+                      className="rail-layer-checkbox"
+                      checked={layer.visible}
+                      aria-label={`Toggle ${tool.label} layer visibility`}
+                      title={layer.visible ? `Hide ${tool.label} layer` : `Show ${tool.label} layer`}
+                      onChange={() => toggleLayerVisibility(tool.id)}
+                    />
+                  ) : (
+                    <span
+                      className="rail-accent-dot"
+                      style={{ borderColor: tool.accent }}
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <NavLink
+                    to={tool.path}
+                    end={tool.path === '/'}
+                    onClick={() => setToolPanelOpen(true)}
+                    className="tool-rail-item-link"
+                  >
+                    <span className="tool-rail-label">
+                      {layer && (
+                        <span
+                          className="rail-active-dot"
+                          style={{ backgroundColor: tool.accent }}
+                        />
+                      )}
+                      {tool.label}
+                    </span>
+                    {layer?.summary && <span className="rail-layer-summary">{layer.summary}</span>}
+                  </NavLink>
+
+                  {layer && (
+                    <div className="rail-item-actions">
+                      <button
+                        type="button"
+                        className="rail-icon-btn"
+                        title={`Zoom globe to ${tool.label}`}
+                        onClick={() => focusLayer(tool.id)}
+                      >
+                        ◎
+                      </button>
+                      <button
+                        type="button"
+                        className="rail-icon-btn"
+                        title={`Remove ${tool.label} layer`}
+                        onClick={() => removeLayer(tool.id)}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
             );
           })}
         </nav>

@@ -1,0 +1,11 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+
+# Build & dependencies
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/

@@ -107,13 +107,13 @@ code {
   background: #081220;
 }
 
-/* 1. Left Tool Rail */
+/* 1. Unified Left Apps & Layers Menu */
 .tool-rail {
-  width: 196px;
+  width: 244px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  padding: 1rem 0.7rem;
+  padding: 0.9rem 0.65rem;
   background: linear-gradient(180deg, #0d1b30 0%, #08111f 100%);
   border-right: 1px solid #203a5b;
   overflow-y: auto;
@@ -121,55 +121,174 @@ code {
 }
 
 .tool-rail-brand {
-  padding: 0 0.25rem;
+  padding: 0 0.2rem;
+}
+
+.tool-rail-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tool-rail-logo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 7px;
+}
+
+.tool-rail-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0 0.25rem 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #8fa6c4;
+}
+
+.rail-clear-btn {
+  border: 1px solid #2e4a6d;
+  background: #13253e;
+  color: #b8c9df;
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.42rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.rail-clear-btn:hover {
+  background: #223f66;
+  color: #fff;
 }
 
 .tool-rail-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  gap: 0.26rem;
 }
 
-.tool-rail-link {
+.tool-rail-item {
+  border-radius: 0.48rem;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.tool-rail-item:hover {
+  background: #152b47;
+  border-color: #27476e;
+}
+
+.tool-rail-item.selected {
+  background: linear-gradient(100deg, #1762c4, #2678df);
+  border-color: #4c9aff;
+  box-shadow: 0 4px 14px #1263cf40;
+}
+
+.tool-rail-item.layer-hidden:not(.selected) {
+  opacity: 0.68;
+}
+
+.tool-rail-item-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.48rem 0.72rem;
-  border-radius: 0.45rem;
-  color: #b8c9df;
-  border: 1px solid transparent;
-  font-size: 0.9rem;
-  transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease;
+  gap: 0.42rem;
+  padding: 0.38rem 0.46rem;
 }
 
-.tool-rail-link:hover {
-  color: #fff;
-  background: #17304f;
-  border-color: #284a73;
-}
-
-.tool-rail-link.active {
-  color: #fff;
-  background: linear-gradient(100deg, #1762c4, #2678df);
-  box-shadow: 0 4px 14px #1263cf45;
-}
-
-.tool-layer-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+.rail-layer-checkbox {
+  accent-color: #38bdf8;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
   flex-shrink: 0;
 }
 
-.tool-layer-dot.active {
-  box-shadow: 0 0 8px currentColor;
+.rail-accent-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 2px;
+  border-radius: 50%;
+  border: 2px solid;
+  opacity: 0.55;
+  flex-shrink: 0;
 }
 
-.tool-layer-dot.hidden-layer {
-  background: transparent !important;
-  border: 2px solid;
-  opacity: 0.75;
+.tool-rail-item-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: #c6d7eb;
+  text-decoration: none;
+}
+
+.tool-rail-item.selected .tool-rail-item-link,
+.tool-rail-item:hover .tool-rail-item-link {
+  color: #fff;
+}
+
+.tool-rail-label {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.rail-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.rail-layer-summary {
+  font-size: 0.72rem;
+  color: #93abc9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.08rem;
+}
+
+.tool-rail-item.selected .rail-layer-summary {
+  color: #dbeafe;
+}
+
+.rail-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+  flex-shrink: 0;
+}
+
+.rail-icon-btn {
+  border: 1px solid rgba(148, 180, 219, 0.25);
+  background: rgba(8, 18, 34, 0.45);
+  color: #d5e4f7;
+  border-radius: 0.28rem;
+  width: 21px;
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.rail-icon-btn:hover {
+  background: rgba(8, 18, 34, 0.85);
+  color: #fff;
+  border-color: rgba(148, 180, 219, 0.55);
 }
 
 /* 2. Docked Collapsible Tool Inspector */
@@ -358,106 +477,11 @@ code {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
-/* Top-right Layer Stack panel (offset left of MapLibre nav buttons) */
-.map-hud-layer-stack {
-  position: absolute;
-  top: 12px;
-  right: 52px;
-  z-index: 6;
-  width: 248px;
-  border-radius: 0.6rem;
-  background: rgba(11, 22, 39, 0.88);
-  border: 1px solid #2b476c;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
-  overflow: hidden;
-}
-
-.layer-stack-toggle {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.46rem 0.72rem;
-  border: 0;
-  background: rgba(22, 43, 72, 0.75);
-  color: #edf4ff;
-  font-weight: 600;
-  font-size: 0.86rem;
-  cursor: pointer;
-}
-
-.layer-stack-body {
-  padding: 0.5rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  max-height: 280px;
-  overflow-y: auto;
-}
-
-.layer-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem;
-  padding: 0.3rem 0.4rem;
-  border-radius: 0.4rem;
-  background: rgba(18, 35, 59, 0.75);
-  border: 1px solid #243e61;
-}
-
-.layer-row.layer-hidden {
-  opacity: 0.55;
-}
-
-.layer-row-check {
-  display: flex;
-  align-items: center;
-  gap: 0.42rem;
-  cursor: pointer;
-  min-width: 0;
-  flex: 1;
-}
-
-.layer-row-check input[type="checkbox"] {
-  accent-color: #3b82f6;
-  margin: 0;
-}
-
 .layer-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
-}
-
-.layer-name {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  font-size: 0.83rem;
-  color: #edf4ff;
-  line-height: 1.2;
-}
-
-.layer-summary {
-  font-size: 0.73rem;
-  color: #9fb1c9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.layer-row-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-}
-
-.layer-clear-all {
-  margin-top: 0.2rem;
-  width: 100%;
 }
 
 /* Bottom-left HUD controls */

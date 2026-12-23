@@ -3,7 +3,6 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { apiPost } from '../api/client';
 import {
-  TOOL_BY_ID,
   useWorkspace,
   type CameraHint,
   type FlightPath3DConfig,
@@ -328,10 +327,6 @@ export function MainGlobeMap() {
   const {
     layers,
     layerOrder,
-    toggleLayerVisibility,
-    removeLayer,
-    clearAllLayers,
-    focusLayer,
     flyToLocation,
     cameraCommand,
     projection,
@@ -353,7 +348,6 @@ export function MainGlobeMap() {
 
   const [mapError, setMapError] = useState<string | null>(null);
   const [cursorCoords, setCursorCoords] = useState<{ lat: number; lon: number } | null>(null);
-  const [layerStackOpen, setLayerStackOpen] = useState(true);
 
   // Shared Location Lookup bar state
   const [lookupQuery, setLookupQuery] = useState('');
@@ -751,8 +745,6 @@ export function MainGlobeMap() {
     window.setTimeout(() => setCopiedMgrs(false), 1500);
   }
 
-  const visibleCount = layerOrder.filter((id) => layers[id]?.visible).length;
-
   return (
     <div className="globe-stage">
       <div ref={containerRef} className="globe-canvas" />
@@ -823,79 +815,6 @@ export function MainGlobeMap() {
             <button type="button" className="btn btn-secondary btn-xs" onClick={cancelMapPick}>
               Cancel (Esc)
             </button>
-          </div>
-        )}
-      </div>
-
-      {/* Top-Right HUD (left of MapLibre nav controls): Layer Stack Manager */}
-      <div className="map-hud-layer-stack">
-        <button
-          type="button"
-          className="layer-stack-toggle"
-          onClick={() => setLayerStackOpen((o) => !o)}
-        >
-          <span>
-            Layers ({visibleCount}/{layerOrder.length})
-          </span>
-          <span>{layerStackOpen ? '▾' : '▸'}</span>
-        </button>
-
-        {layerStackOpen && (
-          <div className="layer-stack-body">
-            {layerOrder.length === 0 ? (
-              <div className="text-muted small">No active layers yet.</div>
-            ) : (
-              <>
-                {layerOrder.map((id) => {
-                  const entry = layers[id];
-                  if (!entry) return null;
-                  const def = TOOL_BY_ID[id];
-                  return (
-                    <div key={id} className={`layer-row${entry.visible ? '' : ' layer-hidden'}`}>
-                      <label className="layer-row-check">
-                        <input
-                          type="checkbox"
-                          checked={entry.visible}
-                          onChange={() => toggleLayerVisibility(id)}
-                        />
-                        <span className="layer-dot" style={{ backgroundColor: def.accent }} />
-                        <span className="layer-name">
-                          <span>{entry.label}</span>
-                          {entry.summary && <span className="layer-summary">{entry.summary}</span>}
-                        </span>
-                      </label>
-                      <div className="layer-row-actions">
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          title={`Zoom to ${entry.label}`}
-                          onClick={() => focusLayer(id)}
-                        >
-                          ◎
-                        </button>
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          title={`Remove ${entry.label} layer`}
-                          onClick={() => removeLayer(id)}
-                        >
-                          ×
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-                {layerOrder.length > 1 && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-xs layer-clear-all"
-                    onClick={clearAllLayers}
-                  >
-                    Clear all layers
-                  </button>
-                )}
-              </>
-            )}
           </div>
         )}
       </div>

@@ -29,6 +29,24 @@ from backend import z_functions as zf
 APP_ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_DIST = APP_ROOT / "frontend" / "dist"
 
+
+def _load_local_env(env_path: Path) -> None:
+    """Load KEY=VALUE pairs from a local .env file without overriding existing env vars."""
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_local_env(APP_ROOT / ".env")
+
 CELESTIAL_OBJECTS = [
     "the Sun",
     "the Moon",
@@ -360,6 +378,8 @@ def api_lookup(req: LookupRequest):
     query = req.query.strip()
     if len(query) < 1:
         raise HTTPException(status_code=400, detail="Enter a place or address to search.")
+    if not (os.getenv("GOOGLE_MAPS_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+        _load_local_env(APP_ROOT / ".env")
     try:
         place = zf.lookup(query)
         alt = zf.elevation(place[1], place[2])
